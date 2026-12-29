@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ClearFrame: Sharp Video Watermark Remover</title>
+<meta name="description" content="Remove a fixed watermark from your own videos without blur. Runs fully in your browser; nothing is uploaded.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <div><h1>ClearFrame</h1><p>Sharp watermark removal, bina blur. Video aapke browser se bahar nahi jata.</p></div>
+  <button id="changeBtn" class="btn hidden" type="button">Change video</button>
+</header>
+<main>
+  <div id="banner" class="banner hidden" role="status"></div>
+  <input id="file" type="file" accept="video/*" class="hidden">
+
+  <section id="drop" class="drop" tabindex="0" role="button">
+    <h2>Video yahan drop karein</h2>
+    <p>MP4, MOV ya WebM. Sirf apni ya permission wali videos.</p>
+    <span class="btn primary">Choose video</span>
+  </section>
+
+  <section id="work" class="grid hidden">
+    <div class="card">
+      <div class="bar">
+        <strong id="meta"></strong>
+        <div class="seg" id="views">
+          <button type="button" data-view="after" class="active">After</button>
+          <button type="button" data-view="before">Before</button>
+          <button type="button" data-view="mask">Mask</button>
+        </div>
+      </div>
+      <div class="stage"><canvas id="canvas"></canvas><div id="busy" class="busy hidden">Analyzing…</div></div>
+      <div class="bar">
+        <button id="play" class="btn" type="button">Play</button>
+        <input id="seek" type="range" min="0" max="1" step="0.01" value="0" aria-label="Seek">
+        <span id="time">0:00</span>
+      </div>
+      <p class="tip">Watermark ke around box draw karein (thoda sa margin). Box ko drag karke move, corner se resize karein.</p>
+    </div>
+
+    <aside>
+      <div class="card pad">
+        <h3>Method</h3>
+        <label class="opt"><input type="radio" name="method" value="fill" checked><span><b>Smart Fill</b>Aas-paas ka asli texture copy. Solid logo ya text.</span></label>
+        <label class="opt"><input type="radio" name="method" value="unblend"><span><b>Un-blend</b>Transparent watermark ke neeche ki original pixels wapas. Moving video chahiye.</span></label>
+        <label class="opt"><input type="radio" name="method" value="clone"><span><b>Clone Patch</b>Green box ko saaf jagah par drag karein.</span></label>
+        <div id="maskOptions">
+          <label class="row">Mask
+            <select id="maskMode"><option value="auto">Sirf watermark pixels (auto)</option><option value="box">Poora box</option></select>
+          </label>
+          <label class="row">Sensitivity <input id="sensitivity" type="range" min="0" max="100" value="50"></label>
+          <label class="row">Mask grow <input id="grow" type="range" min="0" max="8" value="2"></label>
+        </div>
+      </div>
+      <div class="card pad">
+        <h3>Regions</h3>
+        <div id="boxes"></div>
+      </div>
+      <div class="card pad">
+        <h3>Export</h3>
+        <label class="row">Quality
+          <select id="quality"><option value="high">High</option><option value="veryHigh" selected>Very high</option></select>
+        </label>
+        <button id="exportBtn" class="btn primary wide" type="button">Export &amp; download</button>
+        <div id="progressBox" class="hidden">
+          <progress id="progress" max="1" value="0"></progress>
+          <button id="cancelBtn" class="btn wide" type="button">Cancel</button>
+        </div>
+        <p class="tip">Original resolution aur frame rate. Audio bina badle copy hota hai jahan format allow kare.</p>
+      </div>
+    </aside>
+  </section>
+</main>
+<footer>Fixed position watermark ke liye. Jo content aapka nahi hai uska watermark permission ke bina na hatayein.</footer>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
