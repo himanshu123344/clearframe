@@ -656,61 +656,17 @@
                 <p class="mt-2 text-xs text-amber-300">— Himanshu</p>
             </div>
 
-            <!-- Share & Personalize Actions -->
-            <div class="mt-4 grid grid-cols-2 gap-2">
-                <a id="whatsappBtn" href="#" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-1.5 py-2.5 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-semibold transition active:scale-95">
-                    <i class="fa-brands fa-whatsapp text-base"></i>
-                    <span>Reply bhejo</span>
-                </a>
-                <button id="copyBtn" type="button" class="flex items-center justify-center gap-1.5 py-2.5 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/20 text-amber-100 text-xs sm:text-sm font-semibold transition active:scale-95">
-                    <i class="fa-regular fa-copy"></i>
-                    <span>Copy Link</span>
-                </button>
-                <button id="personalizeBtn" type="button" class="!hidden flex items-center justify-center gap-1.5 py-2.5 rounded-2xl bg-amber-400/15 hover:bg-amber-400/25 border border-amber-300/35 text-amber-200 text-xs sm:text-sm font-semibold transition active:scale-95">
-                    <i class="fa-solid fa-wand-magic-sparkles"></i>
-                    <span>Personalize</span>
-                </button>
-            </div>
-        </section>
+            </section>
     </main>
 
-    <!-- 3. COMPACT PERSONALIZE MODAL -->
-    <div id="personalizeModal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="glass w-full max-w-sm rounded-3xl p-5 text-left">
-            <div class="flex items-center justify-between mb-3">
-                <h3 class="text-base font-bold text-amber-200">Personalize Surprise Link</h3>
-                <button id="closeModalBtn" type="button" class="text-slate-300 hover:text-white p-1">
-                    <i class="fa-solid fa-xmark text-lg"></i>
-                </button>
-            </div>
-            <label class="block text-xs text-slate-300 mb-1" for="recipientInput">Recipient Name</label>
-            <input id="recipientInput" type="text" placeholder="e.g. Rahul, Mom, Priya" class="w-full rounded-xl bg-white/10 border border-white/20 px-3 py-2.5 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-amber-300 mb-3">
-
-            <label class="block text-xs text-slate-300 mb-1" for="modeSelect">Celebration Mode</label>
-            <select id="modeSelect" class="w-full rounded-xl bg-slate-900 border border-white/20 px-3 py-2.5 text-sm text-white focus:outline-none focus:border-amber-300 mb-4">
-                <option value="friends">🥂 Friends Mode</option>
-                <option value="family">🏡 Family Mode</option>
-                <option value="love">💖 My Love Mode</option>
-            </select>
-
-            <button id="applyPersonalizeBtn" type="button" class="btn-gold w-full py-2.5 rounded-2xl text-sm">
-                Apply & Copy Link
-            </button>
-        </div>
-    </div>
-
     <!-- 4. COMPACT 'POKITO SONG & VOICE WISH' FLOATING BAR -->
-    <div id="audioBar" class="hidden fixed bottom-4 left-1/2 -translate-x-1/2 z-40 w-[94%] max-w-lg glass rounded-full px-3 py-2 flex items-center justify-between gap-2">
+    <div id="audioBar" class="hidden fixed bottom-4 left-1/2 -translate-x-1/2 z-40 glass rounded-full px-3 py-2 flex items-center justify-center gap-2">
         <button id="pokitoToggleBtn" type="button" class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/15 text-amber-100 text-xs font-semibold transition active:scale-95">
             <i id="pokitoIcon" class="fa-solid fa-play"></i>
             <span id="pokitoName">New Year Song</span>
         </button>
 
-        <button id="voicePlayBtn" type="button" class="btn-gold flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs whitespace-nowrap">
-            <i id="voicePlayIcon" class="fa-solid fa-volume-high"></i>
-            <span id="voicePlayLabel">Wish Suno</span>
-        </button>
-    </div>
+        </div>
 
     <!-- Toast Notification -->
     <div id="toast" class="fixed top-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-amber-300 text-slate-950 font-bold text-xs shadow-lg opacity-0 pointer-events-none transition-opacity duration-300"></div>
@@ -787,8 +743,7 @@
             document.getElementById("lockTitle").textContent = toName ? `A 2027 Surprise for ${toName}` : "A Surprise For You";
             document.getElementById("toBadge").textContent = toName ? `Specially For ${toName} ✨` : "Tap Character To Dance 🕺";
             const w = getWishes()[activeTab];
-            const msg = `Happy New Year 2027 Himanshu! 🎉 Tumhara surprise dekh liya${activeTab === "love" ? " ❤️" : " 😄"}${toName ? ` - ${toName}` : ""}`;
-            document.getElementById("whatsappBtn").href = `https://wa.me/?text=${encodeURIComponent(msg)}`;
+            
         }
 
         function setTab(tab) {
@@ -810,30 +765,7 @@
             });
         });
 
-        document.getElementById("copyBtn").addEventListener("click", () => copyText(SHARE_URL + activeHash));
-
-        /* Personalize Modal */
-        const modal = document.getElementById("personalizeModal");
-        document.getElementById("personalizeBtn").addEventListener("click", () => {
-            document.getElementById("recipientInput").value = toName;
-            document.getElementById("modeSelect").value = activeTab;
-            modal.classList.remove("hidden");
-        });
-        document.getElementById("closeModalBtn").addEventListener("click", () => modal.classList.add("hidden"));
-        modal.addEventListener("click", (e) => { if (e.target === modal) modal.classList.add("hidden"); });
-
-        document.getElementById("applyPersonalizeBtn").addEventListener("click", () => {
-            toName = document.getElementById("recipientInput").value.trim();
-            const chosenMode = document.getElementById("modeSelect").value;
-            const url = new URL(window.location.href);
-            if (toName) url.searchParams.set("to", toName);
-            else url.searchParams.delete("to");
-            url.searchParams.set("for", chosenMode);
-            window.history.replaceState({}, "", url.toString());
-            setTab(chosenMode);
-            modal.classList.add("hidden");
-            copyText(url.toString());
-        });
+        
 
         /* --- 2. 3D Cartoon Mascot Dance Moves & Tap Interaction --- */
         const mascot = document.getElementById("mascot");
@@ -968,7 +900,7 @@
 
         function startPokito() {
             if (!bgSong) return;
-            bgSong.volume = voicePlaying ? 0.14 : baseVol;
+            bgSong.volume = baseVol;
             bgSong.play().then(() => {
                 pokitoPlaying = true;
                 document.getElementById("pokitoIcon").className = "fa-solid fa-pause";
@@ -991,55 +923,6 @@
         document.getElementById("pokitoToggleBtn").addEventListener("click", () => {
             if (pokitoPlaying) pausePokito();
             else startPokito();
-        });
-
-        /* Voice Wish Record / Play with Smooth Ducking */
-        if ("speechSynthesis" in window) speechSynthesis.getVoices(); // load the list early
-        let voiceAudio = null;
-        let voiceUrl = null;
-        let mediaRecorder = null;
-        let chunks = [];
-        let isRecording = false;
-
-        function setVoiceUI(playing) {
-            voicePlaying = playing;
-            document.getElementById("voicePlayIcon").className = playing ? "fa-solid fa-stop" : "fa-solid fa-volume-high";
-            document.getElementById("voicePlayLabel").textContent = playing ? "Stop" : "Wish Suno";
-            duckMusic(playing);
-        }
-
-        function stopVoice() {
-            if (voiceAudio) { voiceAudio.pause(); voiceAudio.currentTime = 0; }
-            if ("speechSynthesis" in window) window.speechSynthesis.cancel();
-            setVoiceUI(false);
-        }
-
-        document.getElementById("voicePlayBtn").addEventListener("click", () => {
-            if (voicePlaying) { stopVoice(); return; }
-            if (voiceAudio) {
-                setVoiceUI(true);
-                voiceAudio.onended = () => setVoiceUI(false);
-                voiceAudio.play().catch(() => setVoiceUI(false));
-            } else if ("speechSynthesis" in window) {
-                const spoken = {"boss": "आपके साथ काम करके बहुत कुछ सीखने को मिलता है। दुआ है कि दो हज़ार सत्ताईस आपके लिए नई ऊँचाइयाँ, बड़ी कामयाबी, अच्छी सेहत और ढेर सारी खुशियाँ लाए। आपको और आपके परिवार को हैप्पी न्यू ईयर!", "other": "नया साल आपके जीवन में खुशियाँ, अच्छी सेहत और कामयाबी लेकर आए। आपको और आपके परिवार को नए साल की हार्दिक शुभकामनाएँ!", "friends": "नया साल, नई मस्ती! दो हज़ार सत्ताईस में तुम्हारा हर प्लान पक्का हो, जेब भरी रहे और हँसी कभी कम न हो। पुरानी यादें साथ रखना, और नई हम मिलके बनाएँगे। हैप्पी न्यू ईयर, दोस्त!", "family": "आपका साथ ही मेरी सबसे बड़ी दौलत है। दुआ है कि दो हज़ार सत्ताईस में घर खुशियों से भरा रहे, सबकी सेहत अच्छी रहे और हर दिन अपनों की मुस्कान से शुरू हो। नया साल मुबारक!", "love": "साल बदल रहा है, पर मेरी पसंद नहीं बदलेगी। दो हज़ार सत्ताईस में भी हर खुशी तुम्हारे साथ बाँटनी है, हर मुश्किल में तुम्हारा हाथ थामना है। तुम हो, तो हर दिन नया साल है। हैप्पी न्यू ईयर, मेरी जान!"};
-                const parts = ((toName ? toName + "! " : "") + spoken[activeTab]).match(/[^।!?]+[।!?]?/g);
-                const hindi = speechSynthesis.getVoices().filter(v => v.lang.replace("_", "-").startsWith("hi"));
-                const voice = hindi.find(v => /natural|neural|swara|madhur|google|lekha|premium|enhanced/i.test(v.name)) || hindi[0];
-                speechSynthesis.cancel();
-                setVoiceUI(true);
-                parts.forEach((part, n) => {
-                    const u = new SpeechSynthesisUtterance(part.trim());
-                    u.lang = "hi-IN";
-                    if (voice) u.voice = voice;
-                    u.rate = 0.88;
-                    u.pitch = 1.05;
-                    if (n === parts.length - 1) u.onend = () => setVoiceUI(false);
-                    u.onerror = () => setVoiceUI(false);
-                    speechSynthesis.speak(u);
-                });
-            } else {
-                showToast("Voice wish not supported here.");
-            }
         });
 
         /* --- 5. Unlock & Init --- */
@@ -1068,6 +951,7 @@
         window.onload = function () {
             setTab(activeTab);
             animate();
+            bgSong.play().then(startPokito, () => {}); // blocked until a tap on most phones
             tick();
             setInterval(tick, 1000);
         };
