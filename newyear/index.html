@@ -660,7 +660,7 @@
             <div class="mt-4 grid grid-cols-2 gap-2">
                 <a id="whatsappBtn" href="#" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-1.5 py-2.5 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-semibold transition active:scale-95">
                     <i class="fa-brands fa-whatsapp text-base"></i>
-                    <span>WhatsApp</span>
+                    <span>Reply bhejo</span>
                 </a>
                 <button id="copyBtn" type="button" class="flex items-center justify-center gap-1.5 py-2.5 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/20 text-amber-100 text-xs sm:text-sm font-semibold transition active:scale-95">
                     <i class="fa-regular fa-copy"></i>
@@ -772,7 +772,7 @@
             document.getElementById("lockTitle").textContent = toName ? `A 2027 Surprise for ${toName}` : "A Surprise For You";
             document.getElementById("toBadge").textContent = toName ? `Specially For ${toName} ✨` : "Tap Character To Dance 🕺";
             const w = getWishes()[activeTab];
-            const msg = `✨ *Happy New Year 2027!* ✨\n\n*${w.title}*\n${w.text}\n\nOpen this surprise: ${SHARE_URL}${activeHash}`;
+            const msg = `Happy New Year 2027 Himanshu! 🎉 Tumhara surprise dekh liya${activeTab === "love" ? " ❤️" : " 😄"}${toName ? ` - ${toName}` : ""}`;
             document.getElementById("whatsappBtn").href = `https://wa.me/?text=${encodeURIComponent(msg)}`;
         }
 
@@ -1047,24 +1047,55 @@
             setInterval(tick, 1000);
         };
     </script>
-<div id="maker" style="display:none;position:fixed;inset:0;z-index:60;background:#060d24;padding:40px 22px;text-align:center;overflow:auto">
-        <h2 style="font-size:22px;font-weight:800;color:#fde68a;margin-bottom:18px">Link banao</h2>
-        <input id="mkName" placeholder="Jisko bhejna hai uska naam" maxlength="20" style="width:100%;max-width:320px;padding:13px;border-radius:14px;background:#ffffff18;color:#fff;text-align:center">
-        <select id="mkMode" style="display:block;margin:12px auto;width:100%;max-width:320px;padding:13px;border-radius:14px;background:#111a3a;color:#fff"><option value="friends">Friend</option><option value="family">Family</option><option value="love">My Love</option></select>
-        <button id="mkCopy" class="btn-gold" style="padding:13px 30px;border-radius:40px">Link copy karo aur kholo</button>
-        <p id="mkOut" style="margin-top:18px;font-size:13px;word-break:break-all;user-select:all;color:#e2e8f0"></p>
+<div id="maker" style="display:none">
+    <style>
+      #maker{position:fixed;inset:0;z-index:60;overflow:auto;padding:28px 18px;background:radial-gradient(circle at 15% 0%,#4c1d95 0,transparent 45%),radial-gradient(circle at 100% 100%,#9d174d 0,transparent 50%),#070a1c;font-family:'Plus Jakarta Sans',system-ui,sans-serif}
+      .mk{max-width:400px;margin:0 auto;padding:26px 20px;border-radius:30px;background:#ffffff0f;border:1px solid #ffffff24;box-shadow:0 30px 70px #0008;backdrop-filter:blur(18px);text-align:center}
+      .mk h2{font-size:30px;font-weight:800;margin:6px 0 4px;background:linear-gradient(90deg,#fde68a,#f9a8d4,#93c5fd);-webkit-background-clip:text;background-clip:text;color:transparent}
+      .mk small{display:block;color:#cbd5e1;margin-bottom:22px}
+      .mk input[type=text]{width:100%;padding:16px;border-radius:18px;border:1.5px solid #ffffff30;background:#0006;color:#fff;font-size:17px;font-weight:600;text-align:center;outline:none}
+      .mk input[type=text]:focus{border-color:#fde68a;box-shadow:0 0 0 4px #fde68a33}
+      .chips{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}
+      .chips label{cursor:pointer}.chips input{position:absolute;opacity:0}
+      .chips span{display:block;padding:14px 4px;border-radius:18px;border:1.5px solid #ffffff24;background:#ffffff0a;color:#e2e8f0;font-size:13px;font-weight:700;transition:.2s}
+      .chips b{display:block;font-size:26px}
+      .chips input:checked+span{background:linear-gradient(135deg,#fde68a,#f9a8d4);color:#1e1030;transform:translateY(-3px);box-shadow:0 10px 24px #f9a8d455}
+      .chips input:focus-visible+span{outline:2px solid #fff}
+      #mkPrev{margin:4px 0 16px;padding:14px;border-radius:18px;border:1px dashed #ffffff33;color:#fde68a;font-weight:700}
+      #mkCopy{width:100%;padding:17px;border:0;border-radius:20px;font-size:16px;font-weight:800;color:#1e1030;background:linear-gradient(90deg,#fde68a,#fb923c,#f472b6);cursor:pointer}
+      #mkCopy:active{transform:scale(.97)}
+      #mkOut{margin-top:14px;font-size:11px;word-break:break-all;user-select:all;color:#94a3b8}
+    </style>
+    <div class="mk">
+      <div style="font-size:42px">🎁</div>
+      <h2>Surprise banao</h2>
+      <small>Naam likho, rishta chuno, bhej do</small>
+      <input type="text" id="mkName" placeholder="Jisko bhejna hai uska naam" maxlength="20" autocomplete="off" aria-label="Naam">
+      <div class="chips" role="radiogroup" aria-label="Rishta">
+        <label><input type="radio" name="mkMode" value="friends" checked><span><b>🥂</b>Friend</span></label>
+        <label><input type="radio" name="mkMode" value="family"><span><b>🏡</b>Family</span></label>
+        <label><input type="radio" name="mkMode" value="love"><span><b>💖</b>My Love</span></label>
+      </div>
+      <div id="mkPrev"></div>
+      <button type="button" id="mkCopy">Link copy karo aur kholo 🚀</button>
+      <p id="mkOut"></p>
+    </div>
     </div>
     <script>
         (function () {
             const $ = id => document.getElementById(id);
             function link() {
                 const n = $("mkName").value.trim().toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
-                const m = $("mkMode").value;
+                const m = document.querySelector("input[name=mkMode]:checked").value;
                 return SHARE_URL + (n ? `#${m}-${n}` : `#${m}`);
             }
-            const draw = () => { $("mkOut").textContent = link(); };
+            const draw = () => {
+                const n = $("mkName").value.trim(), m = document.querySelector("input[name=mkMode]:checked").value;
+                $("mkOut").textContent = link();
+                $("mkPrev").textContent = { friends: "🎉 To " + (n || "My Friends"), family: "🏡 To My Dearest " + (n || "Family"), love: "💖 To My Love" + (n ? ", " + n : "") }[m];
+            };
             $("mkName").addEventListener("input", draw);
-            $("mkMode").addEventListener("change", draw);
+            document.querySelectorAll("input[name=mkMode]").forEach(r => r.addEventListener("change", draw));
             $("mkCopy").addEventListener("click", () => {
                 const url = link();
                 const open = () => { location.href = url; };
