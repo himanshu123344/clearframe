@@ -1051,7 +1051,7 @@
         <h2 style="font-size:22px;font-weight:800;color:#fde68a;margin-bottom:18px">Link banao</h2>
         <input id="mkName" placeholder="Jisko bhejna hai uska naam" maxlength="20" style="width:100%;max-width:320px;padding:13px;border-radius:14px;background:#ffffff18;color:#fff;text-align:center">
         <select id="mkMode" style="display:block;margin:12px auto;width:100%;max-width:320px;padding:13px;border-radius:14px;background:#111a3a;color:#fff"><option value="friends">Friend</option><option value="family">Family</option><option value="love">My Love</option></select>
-        <button id="mkCopy" class="btn-gold" style="padding:13px 30px;border-radius:40px">Link copy karo</button>
+        <button id="mkCopy" class="btn-gold" style="padding:13px 30px;border-radius:40px">Link copy karo aur kholo</button>
         <p id="mkOut" style="margin-top:18px;font-size:13px;word-break:break-all;user-select:all;color:#e2e8f0"></p>
     </div>
     <script>
@@ -1066,9 +1066,10 @@
             $("mkName").addEventListener("input", draw);
             $("mkMode").addEventListener("change", draw);
             $("mkCopy").addEventListener("click", () => {
-                draw();
-                navigator.clipboard.writeText(link()).then(() => { $("mkCopy").textContent = "Copy ho gaya ✓"; setTimeout(() => $("mkCopy").textContent = "Link copy karo", 1500); },
-                    () => { $("mkCopy").textContent = "Neeche se link select karo"; });
+                const url = link();
+                const open = () => { location.href = url; };
+                if (navigator.clipboard) navigator.clipboard.writeText(url).then(open, open);
+                else open();
             });
             function route() { $("maker").style.display = location.hash === "#make" ? "block" : "none"; draw(); }
             addEventListener("hashchange", () => location.hash === "#make" ? route() : location.reload());
