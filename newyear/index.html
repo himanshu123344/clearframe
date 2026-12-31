@@ -731,17 +731,17 @@
                 friends: {
                     emoji: "🎉",
                     title: toName ? `To ${toName}` : "To My Amazing Friends",
-                    text: "Here's to big laughs, crazy adventures, and unstoppable wins in 2027! Stay happy, stay blessed. Happy New Year 2027! 🥂"
+                    text: "Naya saal, nayi masti! 2027 mein tumhari har plan pakki ho, jeb bhari rahe aur hansi kabhi kam na ho. Purani yaadein saath rakhna, aur nayi hum milke banayenge. Happy New Year, dost! 🥂"
                 },
                 family: {
                     emoji: "🏡",
                     title: toName ? `To My Dearest ${toName}` : "To My Dearest Family",
-                    text: "Thank you for always being my strength and my home. Wishing our family great health, peace, and endless smiles in 2027! ❤️"
+                    text: "Aapka saath hi meri sabse badi daulat hai. Dua hai ki 2027 mein ghar khushiyon se bhara rahe, sabki sehat achhi rahe aur har din apnon ki muskaan se shuru ho. Naya saal mubarak! ❤️"
                 },
                 love: {
                     emoji: "💖",
                     title: toName ? `To My Love, ${toName}` : "To My Love",
-                    text: "Entering 2027 with you is my favorite blessing. Thank you for filling my life with warmth and magic. Happy New Year, jaan! 🌹"
+                    text: "Saal badal raha hai, par meri pasand nahi badlegi. 2027 mein bhi har khushi tumhare saath baantni hai, har mushkil mein tumhara haath thaamna hai. Tum ho, to har din naya saal hai. Happy New Year, meri jaan! 🌹"
                 }
             };
         }
@@ -978,6 +978,7 @@
         });
 
         /* Voice Wish Record / Play with Smooth Ducking */
+        if ("speechSynthesis" in window) speechSynthesis.getVoices(); // load the list early
         let voiceAudio = null;
         let voiceUrl = null;
         let mediaRecorder = null;
@@ -1004,14 +1005,22 @@
                 voiceAudio.onended = () => setVoiceUI(false);
                 voiceAudio.play().catch(() => setVoiceUI(false));
             } else if ("speechSynthesis" in window) {
-                const namePart = toName ? `${toName}, ` : "";
-                const msg = `Happy New Year 2027, ${namePart}${getWishes()[activeTab].text}`;
-                const utter = new SpeechSynthesisUtterance(msg);
-                utter.rate = 0.95;
-                utter.onstart = () => setVoiceUI(true);
-                utter.onend = () => setVoiceUI(false);
-                utter.onerror = () => setVoiceUI(false);
-                window.speechSynthesis.speak(utter);
+                const spoken = {"friends": "नया साल, नई मस्ती! दो हज़ार सत्ताईस में तुम्हारा हर प्लान पक्का हो, जेब भरी रहे और हँसी कभी कम न हो। पुरानी यादें साथ रखना, और नई हम मिलके बनाएँगे। हैप्पी न्यू ईयर, दोस्त!", "family": "आपका साथ ही मेरी सबसे बड़ी दौलत है। दुआ है कि दो हज़ार सत्ताईस में घर खुशियों से भरा रहे, सबकी सेहत अच्छी रहे और हर दिन अपनों की मुस्कान से शुरू हो। नया साल मुबारक!", "love": "साल बदल रहा है, पर मेरी पसंद नहीं बदलेगी। दो हज़ार सत्ताईस में भी हर खुशी तुम्हारे साथ बाँटनी है, हर मुश्किल में तुम्हारा हाथ थामना है। तुम हो, तो हर दिन नया साल है। हैप्पी न्यू ईयर, मेरी जान!"};
+                const parts = ((toName ? toName + "! " : "") + spoken[activeTab]).match(/[^।!?]+[।!?]?/g);
+                const hindi = speechSynthesis.getVoices().filter(v => v.lang.replace("_", "-").startsWith("hi"));
+                const voice = hindi.find(v => /natural|neural|swara|madhur|google|lekha|premium|enhanced/i.test(v.name)) || hindi[0];
+                speechSynthesis.cancel();
+                setVoiceUI(true);
+                parts.forEach((part, n) => {
+                    const u = new SpeechSynthesisUtterance(part.trim());
+                    u.lang = "hi-IN";
+                    if (voice) u.voice = voice;
+                    u.rate = 0.88;
+                    u.pitch = 1.05;
+                    if (n === parts.length - 1) u.onend = () => setVoiceUI(false);
+                    u.onerror = () => setVoiceUI(false);
+                    speechSynthesis.speak(u);
+                });
             } else {
                 showToast("Voice wish not supported here.");
             }
