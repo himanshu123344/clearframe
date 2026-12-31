@@ -569,7 +569,7 @@
             <h1 id="lockTitle" class="gold-text text-3xl sm:text-4xl font-black mb-3">
                 A Surprise For You
             </h1>
-            <p class="text-slate-300 text-sm mb-8">
+            <p id="lockSub" class="text-slate-300 text-sm mb-8">
                 Awaaz tez karo, aapka 2027 wala dost naachne ko ready hai! 🎶
             </p>
             <button id="unlockBtn" type="button" class="btn-gold px-8 py-4 rounded-full text-sm sm:text-base shadow-xl flex items-center gap-2 mx-auto">
@@ -779,6 +779,11 @@
         }
 
         function updateHeaderAndShare() {
+            const formal = activeTab === "boss" || activeTab === "other" || activeTab === "family";
+            document.getElementById("lockSub").textContent = formal
+                ? "Aapke liye naye saal ki ek khaas shubhkamna. Awaaz on kijiye 🎶"
+                : activeTab === "love" ? "Sirf tumhare liye kuch khaas hai. Awaaz on karo 🤍"
+                : "Awaaz tez karo, tumhara 2027 wala dost naachne ko ready hai! 🎶";
             document.getElementById("lockTitle").textContent = toName ? `A 2027 Surprise for ${toName}` : "A Surprise For You";
             document.getElementById("toBadge").textContent = toName ? `Specially For ${toName} ✨` : "Tap Character To Dance 🕺";
             const w = getWishes()[activeTab];
@@ -882,7 +887,8 @@
             mascot.classList.add("dance-spin");
             spawnParticles(cx, cy);
             burst(cx, Math.max(80, cy - 80));
-            showSpeech(phrases[Math.floor(Math.random() * phrases.length)]);
+            const lines = activeTab === "friends" || activeTab === "love" ? phrases : ["Happy New Year! 🎉", "Shubh Navvarsh! ✨", "Naya saal mubarak! 🙏"];
+            showSpeech(lines[Math.floor(Math.random() * lines.length)]);
             setTimeout(() => {
                 mascot.classList.remove("dance-spin");
                 mascot.classList.add(danceMoves[moveIdx]);
