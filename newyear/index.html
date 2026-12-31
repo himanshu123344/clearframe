@@ -723,7 +723,7 @@
         const SHARE_URL = "https://himanshu123344.github.io/clearframe/newyear/";
         const hashParts = location.hash.slice(1).split("-");
         const activeHash = location.hash;
-        let activeTab = ["friends", "family", "love"].includes(hashParts[0]) ? hashParts[0] : "friends";
+        let activeTab = ["friends", "family", "love", "boss", "other"].includes(hashParts[0]) ? hashParts[0] : "friends";
         let toName = hashParts.slice(1).map(s => s.charAt(0).toUpperCase() + s.slice(1)).join(" ");
 
         function getWishes() {
@@ -737,6 +737,16 @@
                     emoji: "🏡",
                     title: toName ? `To My Dearest ${toName}` : "To My Dearest Family",
                     text: "Aapka saath hi meri sabse badi daulat hai. Dua hai ki 2027 mein ghar khushiyon se bhara rahe, sabki sehat achhi rahe aur har din apnon ki muskaan se shuru ho. Naya saal mubarak! ❤️"
+                },
+                boss: {
+                    emoji: "🙏",
+                    title: toName ? `Respected ${toName}` : "Respected Sir / Ma'am",
+                    text: "Aapke saath kaam karke bahut kuch seekhne ko milta hai. Dua hai ki 2027 aapke liye nayi unchaiyan, badi kamyabi, achhi sehat aur dher saari khushiyan laaye. Aapko aur aapke parivaar ko Happy New Year! 🙏"
+                },
+                other: {
+                    emoji: "✨",
+                    title: toName ? `Dear ${toName}` : "Aapke Liye",
+                    text: "Naya saal aapke jeevan mein khushiyan, achhi sehat aur kamyabi le kar aaye. Aapko aur aapke parivaar ko naye saal ki hardik shubhkamnayein! ✨"
                 },
                 love: {
                     emoji: "💖",
@@ -778,7 +788,7 @@
 
         function setTab(tab) {
             activeTab = tab;
-            document.body.className = `mode-${tab}`;
+            document.body.className = `mode-${tab === "boss" ? "family" : tab === "other" ? "friends" : tab}`;
             document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
             const w = getWishes()[tab];
             document.getElementById("wishEmoji").textContent = w.emoji;
@@ -1005,7 +1015,7 @@
                 voiceAudio.onended = () => setVoiceUI(false);
                 voiceAudio.play().catch(() => setVoiceUI(false));
             } else if ("speechSynthesis" in window) {
-                const spoken = {"friends": "नया साल, नई मस्ती! दो हज़ार सत्ताईस में तुम्हारा हर प्लान पक्का हो, जेब भरी रहे और हँसी कभी कम न हो। पुरानी यादें साथ रखना, और नई हम मिलके बनाएँगे। हैप्पी न्यू ईयर, दोस्त!", "family": "आपका साथ ही मेरी सबसे बड़ी दौलत है। दुआ है कि दो हज़ार सत्ताईस में घर खुशियों से भरा रहे, सबकी सेहत अच्छी रहे और हर दिन अपनों की मुस्कान से शुरू हो। नया साल मुबारक!", "love": "साल बदल रहा है, पर मेरी पसंद नहीं बदलेगी। दो हज़ार सत्ताईस में भी हर खुशी तुम्हारे साथ बाँटनी है, हर मुश्किल में तुम्हारा हाथ थामना है। तुम हो, तो हर दिन नया साल है। हैप्पी न्यू ईयर, मेरी जान!"};
+                const spoken = {"boss": "आपके साथ काम करके बहुत कुछ सीखने को मिलता है। दुआ है कि दो हज़ार सत्ताईस आपके लिए नई ऊँचाइयाँ, बड़ी कामयाबी, अच्छी सेहत और ढेर सारी खुशियाँ लाए। आपको और आपके परिवार को हैप्पी न्यू ईयर!", "other": "नया साल आपके जीवन में खुशियाँ, अच्छी सेहत और कामयाबी लेकर आए। आपको और आपके परिवार को नए साल की हार्दिक शुभकामनाएँ!", "friends": "नया साल, नई मस्ती! दो हज़ार सत्ताईस में तुम्हारा हर प्लान पक्का हो, जेब भरी रहे और हँसी कभी कम न हो। पुरानी यादें साथ रखना, और नई हम मिलके बनाएँगे। हैप्पी न्यू ईयर, दोस्त!", "family": "आपका साथ ही मेरी सबसे बड़ी दौलत है। दुआ है कि दो हज़ार सत्ताईस में घर खुशियों से भरा रहे, सबकी सेहत अच्छी रहे और हर दिन अपनों की मुस्कान से शुरू हो। नया साल मुबारक!", "love": "साल बदल रहा है, पर मेरी पसंद नहीं बदलेगी। दो हज़ार सत्ताईस में भी हर खुशी तुम्हारे साथ बाँटनी है, हर मुश्किल में तुम्हारा हाथ थामना है। तुम हो, तो हर दिन नया साल है। हैप्पी न्यू ईयर, मेरी जान!"};
                 const parts = ((toName ? toName + "! " : "") + spoken[activeTab]).match(/[^।!?]+[।!?]?/g);
                 const hindi = speechSynthesis.getVoices().filter(v => v.lang.replace("_", "-").startsWith("hi"));
                 const voice = hindi.find(v => /natural|neural|swara|madhur|google|lekha|premium|enhanced/i.test(v.name)) || hindi[0];
@@ -1084,6 +1094,8 @@
         <label><input type="radio" name="mkMode" value="friends" checked><span><b>🥂</b>Friend</span></label>
         <label><input type="radio" name="mkMode" value="family"><span><b>🏡</b>Family</span></label>
         <label><input type="radio" name="mkMode" value="love"><span><b>💖</b>My Love</span></label>
+        <label><input type="radio" name="mkMode" value="boss"><span><b>💼</b>Boss</span></label>
+        <label><input type="radio" name="mkMode" value="other"><span><b>🤝</b>Other</span></label>
       </div>
       <div id="mkPrev"></div>
       <button type="button" id="mkCopy">Link copy karo aur kholo 🚀</button>
@@ -1101,7 +1113,7 @@
             const draw = () => {
                 const n = $("mkName").value.trim(), m = document.querySelector("input[name=mkMode]:checked").value;
                 $("mkOut").textContent = link();
-                $("mkPrev").textContent = { friends: "🎉 To " + (n || "My Friends"), family: "🏡 To My Dearest " + (n || "Family"), love: "💖 To My Love" + (n ? ", " + n : "") }[m];
+                $("mkPrev").textContent = { friends: "🎉 To " + (n || "My Friends"), family: "🏡 To My Dearest " + (n || "Family"), love: "💖 To My Love" + (n ? ", " + n : ""), boss: "🙏 Respected " + (n || "Sir / Ma'am"), other: "✨ " + (n ? "Dear " + n : "Aapke Liye") }[m];
             };
             $("mkName").addEventListener("input", draw);
             document.querySelectorAll("input[name=mkMode]").forEach(r => r.addEventListener("change", draw));
